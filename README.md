@@ -7,7 +7,7 @@ The env file is supposed to be copied in the repos root folder.
 
 ## ToDo:
 ### Annabell 
-- Add Game to favourites (Addiionnal)
+- Add Game to favourites (Addionnal)
 - Start Game
 - Add Game to DB 
 ### Fatima
