@@ -10,18 +10,36 @@ namespace Project
 {
     public partial class Game : UserControl
     {
-        string _gameName = string.Empty;
+        int _id = 0;
+        string _gameTitle = string.Empty;
+        DateTime _instDate = DateTime.MinValue;
+        DateTime _lastPlayed = DateTime.MinValue;
+        string _path = string.Empty;
+        string _categorie = string.Empty;
+        string _publisher = string.Empty;
+        int _usk = 0;
+        bool _favourite = false;
+        int _userID;
 
-        public Game(string gameName)
+        public Game(int id, string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
-            _gameName = gameName;
+            _id = id;
+            _gameTitle = gameTitle;
+            _instDate = instDate;
+            _lastPlayed = lastPlayed;
+            _path = path;
+            _categorie = categorie;
+            _publisher = publisher;
+            _usk = usk;
+            _favourite = favourite;
+            _userID = userID;
         }
 
         private void Game_Load(object sender, EventArgs e)
         {
-            lblGameName.Text = _gameName;
+            lblGameTitle.Text = _gameTitle;
         }
     }
 }

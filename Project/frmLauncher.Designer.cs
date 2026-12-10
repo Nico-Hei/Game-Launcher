@@ -34,8 +34,7 @@
             // 
             // tbxLoginInput
             // 
-            tbxLoginInput.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            tbxLoginInput.Location = new Point(432, 197);
+            tbxLoginInput.Location = new Point(336, 133);
             tbxLoginInput.MaxLength = 1;
             tbxLoginInput.Name = "tbxLoginInput";
             tbxLoginInput.Size = new Size(100, 23);
@@ -44,7 +43,7 @@
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(444, 226);
+            btnLogin.Location = new Point(349, 162);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(75, 23);
             btnLogin.TabIndex = 1;
@@ -56,7 +55,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(984, 611);
+            ClientSize = new Size(768, 461);
             Controls.Add(btnLogin);
             Controls.Add(tbxLoginInput);
             Margin = new Padding(2);
