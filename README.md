@@ -11,7 +11,7 @@
 - Show Details
 ### Nico
 - Inventory Overview
-- Db User Story 
+- Db User Story ✅
 - Search Game (Only with DB User Story) (Additionnal)
 
 ## Authors:
