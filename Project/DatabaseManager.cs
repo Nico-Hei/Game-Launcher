@@ -1,9 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using DotNetEnv;
+﻿using DotNetEnv;
+using Microsoft.VisualBasic.ApplicationServices;
 using MySql.Data.MySqlClient;
 using Org.BouncyCastle.Asn1.Mozilla;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace Project
 {
@@ -17,7 +18,7 @@ namespace Project
             instDate DATE,
             lastPlayed DATE,
             path TEXT NOT NULL,
-            kategorie VARCHAR(30),
+            categorie VARCHAR(30),
             publisher VARCHAR(30),
             USK INT,
             favourite BOOL DEFAULT FALSE,
@@ -59,6 +60,48 @@ namespace Project
                     connection.Open();
                     MySqlCommand createCmd = new MySqlCommand(_gamesTable, connection);
                     createCmd.ExecuteNonQuery();
+                    connection.Close();
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show($"Fehler bei der Datenbankverbindung: {e}");
+                }
+            }
+        }
+
+        public void loadGames(int _userID, List<Game> _gamesList)
+        {
+            using (MySqlConnection connection = new MySqlConnection(_dbLogin))
+            {
+                try
+                {
+                    connection.Open();
+                    string _selectCommand = "SELECT * FROM Games WHERE user = @user ORDER BY title ASC";
+
+                    using (MySqlCommand selectCommand = new MySqlCommand(_selectCommand, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@user", _userID);
+
+                        using (MySqlDataReader reader = selectCommand.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Game newGame = new Game(
+                                    reader.GetInt32("id"),
+                                    reader.GetString("title"),
+                                    reader.GetDateTime("instDate"),
+                                    reader.GetDateTime("lastPlayed"),
+                                    reader.GetString("path"),
+                                    reader.GetString("categorie"),
+                                    reader.GetString("publisher"),
+                                    reader.GetInt32("usk"),
+                                    reader.GetBoolean("favourite"),
+                                    reader.GetInt32("user")
+                                 );
+                                _gamesList.Add(newGame);
+                            }
+                        }
+                    }
                     connection.Close();
                 }
                 catch (Exception e)

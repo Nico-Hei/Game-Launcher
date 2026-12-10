@@ -28,18 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
+            flpGames = new FlowLayoutPanel();
             SuspendLayout();
             // 
-            // GamesList
+            // flpGames
+            // 
+            flpGames.Location = new Point(0, 0);
+            flpGames.Name = "flpGames";
+            flpGames.Size = new Size(784, 500);
+            flpGames.TabIndex = 0;
+            // 
+            // GamesOverview
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Name = "GamesList";
-            Size = new Size(900, 500);
-            Load += GamesList_Load;
+            Controls.Add(flpGames);
+            Name = "GamesOverview";
+            Size = new Size(784, 500);
+            Load += GamesOverview_Load;
             ResumeLayout(false);
         }
 
         #endregion
+
+        private FlowLayoutPanel flpGames;
     }
 }

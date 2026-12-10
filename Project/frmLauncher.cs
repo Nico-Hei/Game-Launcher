@@ -4,7 +4,7 @@ namespace Project
 {
     public partial class frmLauncher : Form
     {
-        List<Game> _userGames = new List<Game>();
+        public List<Game> gamesList = new List<Game>();
 
         int _userID = 0;
 
@@ -25,7 +25,9 @@ namespace Project
                 tbxLoginInput.Hide();
                 btnLogin.Hide();
 
-                GamesOverview _gamesOverview = new GamesOverview();
+                database.loadGames(_userID, gamesList);
+
+                GamesOverview _gamesOverview = new GamesOverview(gamesList);
                 this.Controls.Add(_gamesOverview);
 
             } catch

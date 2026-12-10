@@ -10,14 +10,20 @@ namespace Project
 {
     public partial class GamesOverview : UserControl
     {
-        public GamesOverview()
+        List<Game> _gamesList;
+
+        public GamesOverview(List<Game> gamesList)
         {
             InitializeComponent();
+            _gamesList = gamesList;
         }
 
-        private void GamesList_Load(object sender, EventArgs e)
+        private void GamesOverview_Load(object sender, EventArgs e)
         {
-
+            foreach(Game game in _gamesList)
+            {
+                flpGames.Controls.Add(game);
+            }
         }
     }
 }

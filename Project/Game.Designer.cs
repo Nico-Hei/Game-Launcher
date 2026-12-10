@@ -28,24 +28,26 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblGameName = new Label();
+            lblGameTitle = new Label();
             SuspendLayout();
             // 
-            // lblGameName
+            // lblGameTitle
             // 
-            lblGameName.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lblGameName.Location = new Point(0, 0);
-            lblGameName.Name = "lblGameName";
-            lblGameName.Size = new Size(200, 120);
-            lblGameName.TabIndex = 0;
-            lblGameName.Text = "Name";
-            lblGameName.TextAlign = ContentAlignment.MiddleCenter;
+            lblGameTitle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblGameTitle.ForeColor = Color.White;
+            lblGameTitle.Location = new Point(0, 0);
+            lblGameTitle.Name = "lblGameTitle";
+            lblGameTitle.Size = new Size(200, 120);
+            lblGameTitle.TabIndex = 0;
+            lblGameTitle.Text = "Name";
+            lblGameTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Game
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(lblGameName);
+            BackColor = Color.Black;
+            Controls.Add(lblGameTitle);
             Margin = new Padding(2);
             Name = "Game";
             Size = new Size(200, 120);
@@ -55,6 +57,6 @@
 
         #endregion
 
-        private Label lblGameName;
+        private Label lblGameTitle;
     }
 }
