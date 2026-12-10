@@ -10,7 +10,7 @@
 - Remove Game from DB
 - Show Details
 ### Nico
-- Inventory Overview
+- Inventory Overview ✅
 - Db User Story ✅
 - Search Game (Only with DB User Story) (Additionnal)
 
