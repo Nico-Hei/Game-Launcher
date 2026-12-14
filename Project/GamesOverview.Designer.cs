@@ -29,14 +29,28 @@
         private void InitializeComponent()
         {
             flpGames = new FlowLayoutPanel();
+            btnAddGame = new Button();
+            flpGames.SuspendLayout();
             SuspendLayout();
             // 
             // flpGames
             // 
+            flpGames.Controls.Add(btnAddGame);
             flpGames.Location = new Point(0, 0);
             flpGames.Name = "flpGames";
             flpGames.Size = new Size(784, 500);
             flpGames.TabIndex = 0;
+            // 
+            // btnAddGame
+            // 
+            btnAddGame.Cursor = Cursors.Hand;
+            btnAddGame.Location = new Point(3, 3);
+            btnAddGame.Name = "btnAddGame";
+            btnAddGame.Size = new Size(150, 40);
+            btnAddGame.TabIndex = 0;
+            btnAddGame.Text = "+ Add Game";
+            btnAddGame.UseVisualStyleBackColor = true;
+            btnAddGame.Click += btnAddGame_Click;
             // 
             // GamesOverview
             // 
@@ -46,11 +60,13 @@
             Name = "GamesOverview";
             Size = new Size(784, 500);
             Load += GamesOverview_Load;
+            flpGames.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
         private FlowLayoutPanel flpGames;
+        private Button btnAddGame;
     }
 }

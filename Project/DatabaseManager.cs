@@ -102,11 +102,61 @@ namespace Project
                             }
                         }
                     }
+
                     connection.Close();
                 }
                 catch (Exception e)
                 {
                     MessageBox.Show($"Fehler bei der Datenbankverbindung: {e}");
+                }
+            }
+        }
+        public bool addGame(Game game)
+        {
+            using (MySqlConnection connection = new MySqlConnection(_dbLogin))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string insertCommand = """
+                INSERT INTO Games
+                (title, instDate, lastPlayed, path, categorie,
+                 publisher, USK, favourite, user)
+                VALUES
+                (@title, @instDate, @lastPlayed, @path, @categorie,
+                 @publisher, @usk, @favourite, @user);
+                """;
+
+                    using (MySqlCommand command = new MySqlCommand(insertCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@title", game.GameTitle);
+                        command.Parameters.AddWithValue("@instDate", game.InstDate);
+                        command.Parameters.AddWithValue("@lastPlayed", game.LastPlayed);
+                        command.Parameters.AddWithValue("@path", game.Path);
+                        command.Parameters.AddWithValue("@categorie", game.Categorie);
+                        command.Parameters.AddWithValue("@publisher", game.Publisher);
+                        command.Parameters.AddWithValue("@usk", game.Usk);
+                        command.Parameters.AddWithValue("@favourite", game.Favourite);
+                        command.Parameters.AddWithValue("@user", game.UserID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            game.Id = (int)command.LastInsertedId;
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show($"Fehler beim Hinzufügen des Spiels: {e.Message}");
+                    return false;
                 }
             }
         }

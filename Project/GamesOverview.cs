@@ -11,19 +11,95 @@ namespace Project
     public partial class GamesOverview : UserControl
     {
         List<Game> _gamesList;
+        DatabaseManager _database;
+        int _userID;
 
-        public GamesOverview(List<Game> gamesList)
+        internal GamesOverview(List<Game> gamesList,
+                         DatabaseManager database,
+                         int userID)
         {
             InitializeComponent();
+
             _gamesList = gamesList;
+            _database = database;
+            _userID = userID;
         }
 
         private void GamesOverview_Load(object sender, EventArgs e)
         {
-            foreach(Game game in _gamesList)
+            foreach (Game game in _gamesList)
             {
                 flpGames.Controls.Add(game);
             }
         }
+
+
+        private void btnAddGame_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Select a game";
+                dialog.Filter = "Executable files (*.exe)|*.exe";
+                dialog.CheckFileExists = true;
+                dialog.Multiselect = false;
+
+                if (dialog.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                string path = dialog.FileName;
+                string title = System.IO.Path.GetFileNameWithoutExtension(path);
+
+                // Check if the file exists
+                if (!System.IO.File.Exists(path))
+                {
+                    MessageBox.Show("The game does not exist.");
+                    return;
+                }
+
+                // Check file extension
+                if (System.IO.Path.GetExtension(path).ToLower() != ".exe")
+                {
+                    MessageBox.Show("Please select an executable file.");
+                    return;
+                }
+
+                // Create a new game
+                Game newGame = new Game(
+                    0,
+                    title,
+                    DateTime.Today,
+                    new DateTime(1000, 1, 1),
+                    path,
+                    "",
+                    "",
+                    0,
+                    false,
+                    _userID
+                );
+
+                // Save game in database
+                if (_database.addGame(newGame))
+                {
+                    _gamesList.Add(newGame);
+
+                    // Sort games alphabetically
+                    _gamesList.Sort((a, b) =>
+                        string.Compare(a.GameTitle, b.GameTitle, true));
+
+                    // Update game overview
+                    flpGames.Controls.Clear();
+
+                    foreach (Game game in _gamesList)
+                    {
+                        flpGames.Controls.Add(game);
+                    }
+
+                    MessageBox.Show("Game added successfully.");
+                }
+            }
+        }
+
     }
 }
