@@ -34,23 +34,26 @@
             // lblGameTitle
             // 
             lblGameTitle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblGameTitle.BackColor = Color.Black;
+            lblGameTitle.BorderStyle = BorderStyle.FixedSingle;
             lblGameTitle.ForeColor = Color.White;
-            lblGameTitle.Location = new Point(0, 0);
+            lblGameTitle.Location = new Point(6, 6);
+            lblGameTitle.Margin = new Padding(6);
             lblGameTitle.Name = "lblGameTitle";
-            lblGameTitle.Size = new Size(200, 120);
+            lblGameTitle.Size = new Size(274, 188);
             lblGameTitle.TabIndex = 0;
             lblGameTitle.Text = "Name";
             lblGameTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblGameTitle.Click += lblGameTitle_Click;
             // 
             // Game
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.Black;
+            BackColor = Color.Blue;
             Controls.Add(lblGameTitle);
-            Margin = new Padding(2);
             Name = "Game";
-            Size = new Size(200, 120);
+            Size = new Size(286, 200);
             Load += Game_Load;
             ResumeLayout(false);
         }
