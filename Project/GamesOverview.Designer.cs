@@ -52,12 +52,14 @@
             // 
             // GamesOverview
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(btnAddGame);
+            BackColor = Color.FromArgb(36, 36, 36);
             Controls.Add(flpGames);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "GamesOverview";
-            Size = new Size(784, 500);
+            Size = new Size(1120, 833);
             Load += GamesOverview_Load;
             ResumeLayout(false);
         }

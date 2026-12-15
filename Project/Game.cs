@@ -49,11 +49,28 @@ namespace Project
             _usk = usk;
             _favourite = favourite;
             _userID = userID;
+
+            this.BackColor = Color.Black;
         }
 
         private void Game_Load(object sender, EventArgs e)
         {
             lblGameTitle.Text = _gameTitle;
+        }
+
+        private async void lblGameTitle_Click(object sender, EventArgs e)
+        {
+            frmLauncher form = (frmLauncher)this.FindForm();
+
+            form.selectedGameId = _id;
+            this.BackColor = Color.Red;
+
+            while (form.selectedGameId == _id)
+            {
+                await Task.Delay(50);
+            }
+
+            this.BackColor = Color.Black;
         }
     }
 }
