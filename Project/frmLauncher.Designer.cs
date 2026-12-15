@@ -34,18 +34,20 @@
             // 
             // tbxLoginInput
             // 
-            tbxLoginInput.Location = new Point(336, 133);
+            tbxLoginInput.Location = new Point(362, 259);
+            tbxLoginInput.Margin = new Padding(4, 5, 4, 5);
             tbxLoginInput.MaxLength = 1;
             tbxLoginInput.Name = "tbxLoginInput";
-            tbxLoginInput.Size = new Size(100, 23);
+            tbxLoginInput.Size = new Size(154, 31);
             tbxLoginInput.TabIndex = 0;
             tbxLoginInput.Text = "Input your UserID";
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(349, 162);
+            btnLogin.Location = new Point(391, 300);
+            btnLogin.Margin = new Padding(4, 5, 4, 5);
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(75, 23);
+            btnLogin.Size = new Size(107, 38);
             btnLogin.TabIndex = 1;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
@@ -53,12 +55,12 @@
             // 
             // frmLauncher
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(768, 461);
+            BackColor = Color.FromArgb(36, 36, 36);
+            ClientSize = new Size(875, 768);
             Controls.Add(btnLogin);
             Controls.Add(tbxLoginInput);
-            Margin = new Padding(2);
             Name = "frmLauncher";
             Text = "Game Launcher";
             ResumeLayout(false);
