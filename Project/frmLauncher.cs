@@ -29,7 +29,7 @@ namespace Project
 
                 database.loadGames(_userID, gamesList);
 
-                GamesOverview _gamesOverview = new GamesOverview(gamesList);
+                GamesOverview _gamesOverview = new GamesOverview(gamesList, database, _userID);
                 this.Controls.Add(_gamesOverview);
 
             } catch

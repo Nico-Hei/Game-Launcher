@@ -20,12 +20,26 @@ namespace Project
         int _usk = 0;
         bool _favourite = false;
         int _userID;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int Id
+        {
+            get { return _id; }
+            set { _id = value; }
+        }
+        public string GameTitle => _gameTitle;
+        public DateTime InstDate => _instDate;
+        public DateTime LastPlayed => _lastPlayed;
+        public string Path => _path;
+        public string Categorie => _categorie;
+        public string Publisher => _publisher;
+        public int Usk => _usk;
+        public bool Favourite => _favourite;
+        public int UserID => _userID;
 
-        public Game(int id, string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
+        public Game(string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
-            _id = id;
             _gameTitle = gameTitle;
             _instDate = instDate;
             _lastPlayed = lastPlayed;

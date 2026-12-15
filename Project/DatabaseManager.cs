@@ -10,7 +10,7 @@ namespace Project
 {
     internal class DatabaseManager
     {
-        string _dbLogin = "server=localhost;user id=root;password=123456;database=game_launcher";
+        string _dbLogin = "server=localhost;user id=root;password=12345;database=game_launcher";
         string _gamesTable = """
             CREATE TABLE IF NOT EXISTS Games (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -35,7 +35,7 @@ namespace Project
 
         void createSchema() // Creates the required database schema if not exists on local server yet
         {
-            using (MySqlConnection connection = new MySqlConnection("server=localhost;user id=root;password=123456"))
+            using (MySqlConnection connection = new MySqlConnection("server=localhost;user id=root;password=12345"))
             {
                 try
                 {
@@ -87,7 +87,6 @@ namespace Project
                             while (reader.Read())
                             {
                                 Game newGame = new Game(
-                                    reader.GetInt32("id"),
                                     reader.GetString("title"),
                                     reader.GetDateTime("instDate"),
                                     reader.GetDateTime("lastPlayed"),
@@ -102,11 +101,67 @@ namespace Project
                             }
                         }
                     }
+
                     connection.Close();
                 }
                 catch (Exception e)
                 {
                     MessageBox.Show($"Fehler bei der Datenbankverbindung: {e}");
+                }
+            }
+        }
+        public bool addGame(Game game)
+        {
+            using (MySqlConnection connection = new MySqlConnection(_dbLogin))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string insertCommand = """
+                INSERT INTO Games
+                    (title, instDate, lastPlayed, path, categorie,
+                     publisher, USK, favourite, user)
+                SELECT
+                    @title, @instDate, @lastPlayed, @path, @categorie,
+                    @publisher, @usk, @favourite, @user
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM Games
+                    WHERE title = @title
+                    AND user = @user
+                );
+                """;
+
+                    using (MySqlCommand command = new MySqlCommand(insertCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@title", game.GameTitle);
+                        command.Parameters.AddWithValue("@instDate", game.InstDate);
+                        command.Parameters.AddWithValue("@lastPlayed", game.LastPlayed);
+                        command.Parameters.AddWithValue("@path", game.Path);
+                        command.Parameters.AddWithValue("@categorie", game.Categorie);
+                        command.Parameters.AddWithValue("@publisher", game.Publisher);
+                        command.Parameters.AddWithValue("@usk", game.Usk);
+                        command.Parameters.AddWithValue("@favourite", game.Favourite);
+                        command.Parameters.AddWithValue("@user", game.UserID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            game.Id = (int)command.LastInsertedId;
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show($"Fehler beim Hinzufügen des Spiels: {e.Message}");
+                    return false;
                 }
             }
         }
