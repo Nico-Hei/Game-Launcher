@@ -30,15 +30,13 @@
         {
             flpGames = new FlowLayoutPanel();
             btnAddGame = new Button();
-            flpGames.SuspendLayout();
             SuspendLayout();
             // 
             // flpGames
             // 
-            flpGames.Controls.Add(btnAddGame);
-            flpGames.Location = new Point(0, 0);
+            flpGames.Location = new Point(0, 49);
             flpGames.Name = "flpGames";
-            flpGames.Size = new Size(784, 500);
+            flpGames.Size = new Size(784, 451);
             flpGames.TabIndex = 0;
             // 
             // btnAddGame
@@ -56,11 +54,11 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnAddGame);
             Controls.Add(flpGames);
             Name = "GamesOverview";
             Size = new Size(784, 500);
             Load += GamesOverview_Load;
-            flpGames.ResumeLayout(false);
             ResumeLayout(false);
         }
 

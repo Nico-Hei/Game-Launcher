@@ -67,7 +67,6 @@ namespace Project
 
                 // Create a new game
                 Game newGame = new Game(
-                    0,
                     title,
                     DateTime.Today,
                     new DateTime(1000, 1, 1),

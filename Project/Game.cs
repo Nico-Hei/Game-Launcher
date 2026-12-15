@@ -36,11 +36,10 @@ namespace Project
         public bool Favourite => _favourite;
         public int UserID => _userID;
 
-        public Game(int id, string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
+        public Game(string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
-            _id = id;
             _gameTitle = gameTitle;
             _instDate = instDate;
             _lastPlayed = lastPlayed;

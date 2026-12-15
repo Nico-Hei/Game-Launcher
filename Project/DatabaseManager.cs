@@ -10,7 +10,7 @@ namespace Project
 {
     internal class DatabaseManager
     {
-        string _dbLogin = "server=localhost;user id=root;password=123456;database=game_launcher";
+        string _dbLogin = "server=localhost;user id=root;password=12345;database=game_launcher";
         string _gamesTable = """
             CREATE TABLE IF NOT EXISTS Games (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -35,7 +35,7 @@ namespace Project
 
         void createSchema() // Creates the required database schema if not exists on local server yet
         {
-            using (MySqlConnection connection = new MySqlConnection("server=localhost;user id=root;password=123456"))
+            using (MySqlConnection connection = new MySqlConnection("server=localhost;user id=root;password=12345"))
             {
                 try
                 {
@@ -87,7 +87,6 @@ namespace Project
                             while (reader.Read())
                             {
                                 Game newGame = new Game(
-                                    reader.GetInt32("id"),
                                     reader.GetString("title"),
                                     reader.GetDateTime("instDate"),
                                     reader.GetDateTime("lastPlayed"),
@@ -121,11 +120,17 @@ namespace Project
 
                     string insertCommand = """
                 INSERT INTO Games
-                (title, instDate, lastPlayed, path, categorie,
-                 publisher, USK, favourite, user)
-                VALUES
-                (@title, @instDate, @lastPlayed, @path, @categorie,
-                 @publisher, @usk, @favourite, @user);
+                    (title, instDate, lastPlayed, path, categorie,
+                     publisher, USK, favourite, user)
+                SELECT
+                    @title, @instDate, @lastPlayed, @path, @categorie,
+                    @publisher, @usk, @favourite, @user
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM Games
+                    WHERE title = @title
+                    AND user = @user
+                );
                 """;
 
                     using (MySqlCommand command = new MySqlCommand(insertCommand, connection))
