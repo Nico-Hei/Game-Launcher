@@ -69,6 +69,10 @@ namespace Project
             while (form.selectedGameId == _id)
             {
                 await Task.Delay(50);
+                if (IsDisposed || form.IsDisposed)
+                {
+                    return;
+                }
             }
 
             this.BackColor = Color.Black;

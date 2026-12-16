@@ -99,6 +99,10 @@ namespace Project
                 }
             }
         }
+        public void RemoveGameControl(Game game)
+        {
+            flpGames.Controls.Remove(game);
+        }
 
     }
 }

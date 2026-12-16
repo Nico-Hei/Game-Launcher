@@ -43,6 +43,19 @@ namespace Project
 
             detailsPanel.Controls.Add(gameDetails);
 
+            Button btnRemoveGame = new Button();
+
+            btnRemoveGame.Text = "Remove Game";
+            btnRemoveGame.Dock = DockStyle.Bottom;
+
+            btnRemoveGame.BackColor = Color.Red;       
+            btnRemoveGame.ForeColor = Color.White;     
+            btnRemoveGame.UseVisualStyleBackColor = false; 
+
+            btnRemoveGame.Click += BtnRemoveGame_Click;
+
+            detailsPanel.Controls.Add(btnRemoveGame);
+
             overview.Dock = DockStyle.Fill;
 
             layout.Controls.Add(overview, 0, 0);
@@ -100,6 +113,46 @@ namespace Project
                 "Kategorie: " + game.Categorie + "\r\n\r\n" +
                 "Publisher: " + game.Publisher + "\r\n\r\n" +
                 "USK: " + game.Usk;
+        }
+        private void BtnRemoveGame_Click(object? sender, EventArgs e)
+        {
+            Game? game = GetSelectedGame();
+
+            if (game == null)
+            {
+                MessageBox.Show("Bitte wähle ein Spiel aus.");
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show(
+                "Möchtest du " + game.GameTitle + " wirklich entfernen?",
+                "Spiel entfernen",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (answer != DialogResult.Yes)
+            {
+                return;
+            }
+
+            if (database.removeGame(game.Id, _userID))
+            {
+                selectedGameId = -1;
+
+                gamesList.Remove(game);
+
+                if (_overview != null)
+                {
+                    _overview.RemoveGameControl(game);
+                }
+
+                game.Dispose();
+
+                ShowGameDetails();
+
+                MessageBox.Show("Spiel erfolgreich entfernt.");
+            }
         }
     }
 }
