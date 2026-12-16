@@ -56,6 +56,15 @@ namespace Project
 
             detailsPanel.Controls.Add(btnRemoveGame);
 
+            Button btnRemoveFavourite = new Button();
+
+            btnRemoveFavourite.Text = "★ Remove Favourite";
+            btnRemoveFavourite.Dock = DockStyle.Bottom;
+
+            btnRemoveFavourite.Click += BtnRemoveFavourite_Click;
+
+            detailsPanel.Controls.Add(btnRemoveFavourite);
+
             overview.Dock = DockStyle.Fill;
 
             layout.Controls.Add(overview, 0, 0);
@@ -152,6 +161,34 @@ namespace Project
                 ShowGameDetails();
 
                 MessageBox.Show("Spiel erfolgreich entfernt.");
+            }
+        }
+        private void BtnRemoveFavourite_Click(object? sender, EventArgs e)
+        {
+            Game? game = GetSelectedGame();
+
+            if (game == null)
+            {
+                MessageBox.Show("Bitte wähle ein Spiel aus.");
+                return;
+            }
+
+            if (game.Favourite == false)
+            {
+                MessageBox.Show("Dieses Spiel ist kein Favorit.");
+                return;
+            }
+
+            if (database.removeFavourite(game.Id, _userID))
+            {
+                game.SetFavourite(false);
+
+                if (_overview != null)
+                {
+                    _overview.RefreshGameOrder();
+                }
+
+                ShowGameDetails();
             }
         }
     }

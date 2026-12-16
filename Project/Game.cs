@@ -36,7 +36,23 @@ namespace Project
         public bool Favourite => _favourite;
         public int UserID => _userID;
 
-        public Game(string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
+
+        public void SetFavourite(bool favourite)
+        {
+            _favourite = favourite;
+
+            if (_favourite == true)
+            {
+                lblGameTitle.Text = "★ " + _gameTitle;
+            }
+            else
+            {
+                lblGameTitle.Text = _gameTitle;
+            }
+        }
+        public Game(string gameTitle, DateTime instDate,
+    DateTime lastPlayed, string path, string categorie,
+    string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
@@ -56,19 +72,29 @@ namespace Project
         private void Game_Load(object sender, EventArgs e)
         {
             lblGameTitle.Text = _gameTitle;
+
+            SetFavourite(_favourite);
         }
 
         private async void lblGameTitle_Click(object sender, EventArgs e)
         {
-            frmLauncher form = (frmLauncher)this.FindForm();
+            frmLauncher? form = this.FindForm() as frmLauncher;
+
+            if (form == null)
+            {
+                return;
+            }
 
             form.selectedGameId = _id;
+
             form.ShowGameDetails();
+
             this.BackColor = Color.Red;
 
             while (form.selectedGameId == _id)
             {
                 await Task.Delay(50);
+
                 if (IsDisposed || form.IsDisposed)
                 {
                     return;
@@ -77,5 +103,8 @@ namespace Project
 
             this.BackColor = Color.Black;
         }
+
+
+
     }
 }
