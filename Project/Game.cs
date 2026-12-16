@@ -63,6 +63,7 @@ namespace Project
             frmLauncher form = (frmLauncher)this.FindForm();
 
             form.selectedGameId = _id;
+            form.ShowGameDetails();
             this.BackColor = Color.Red;
 
             while (form.selectedGameId == _id)

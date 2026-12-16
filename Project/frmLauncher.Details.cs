@@ -1,0 +1,105 @@
+﻿
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Project
+{
+    public partial class frmLauncher
+    {
+        private GamesOverview? _overview;
+
+        private Panel detailsPanel = new Panel();
+        private TextBox gameDetails = new TextBox();
+
+        private void InitializeGameDetails(GamesOverview overview)
+        {
+            _overview = overview;
+
+            this.ClientSize = new Size(
+                Math.Max(this.ClientSize.Width, overview.Width + 340),
+                Math.Max(this.ClientSize.Height, overview.Height));
+
+            TableLayoutPanel layout = new TableLayoutPanel();
+
+            layout.Dock = DockStyle.Fill;
+            layout.ColumnCount = 2;
+            layout.RowCount = 1;
+
+            layout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Percent, 100));
+
+            layout.ColumnStyles.Add(
+                new ColumnStyle(SizeType.Absolute, 340));
+
+            detailsPanel.Dock = DockStyle.Fill;
+
+            gameDetails.Multiline = true;
+            gameDetails.ReadOnly = true;
+            gameDetails.ScrollBars = ScrollBars.Vertical;
+            gameDetails.Dock = DockStyle.Fill;
+
+            gameDetails.Text = "Bitte wähle ein Spiel aus.";
+
+            detailsPanel.Controls.Add(gameDetails);
+
+            overview.Dock = DockStyle.Fill;
+
+            layout.Controls.Add(overview, 0, 0);
+            layout.Controls.Add(detailsPanel, 1, 0);
+
+            this.Controls.Add(layout);
+            layout.BringToFront();
+        }
+
+        private Game? GetSelectedGame()
+        {
+            foreach (Game game in gamesList)
+            {
+                if (game.Id == selectedGameId
+                    && game.UserID == _userID
+                    && game.Id > 0)
+                {
+                    return game;
+                }
+            }
+
+            return null;
+        }
+
+        public void ShowGameDetails()
+        {
+            Game? game = GetSelectedGame();
+
+            if (game == null)
+            {
+                gameDetails.Text = "Bitte wähle ein Spiel aus.";
+                return;
+            }
+
+            string lastPlayed = game.LastPlayed.ToString("dd.MM.yyyy");
+
+            if (game.LastPlayed == new DateTime(1000, 1, 1)
+                || game.LastPlayed == DateTime.MinValue)
+            {
+                lastPlayed = "Noch nie gespielt";
+            }
+
+            string instDate = game.InstDate.ToString("dd.MM.yyyy");
+
+            if (game.InstDate == DateTime.MinValue)
+            {
+                instDate = "Nicht angegeben";
+            }
+
+            gameDetails.Text =
+                "Titel: " + game.GameTitle + "\r\n\r\n" +
+                "Installationsdatum: " + instDate + "\r\n\r\n" +
+                "Zuletzt gespielt: " + lastPlayed + "\r\n\r\n" +
+                "Installationspfad: " + game.Path + "\r\n\r\n" +
+                "Kategorie: " + game.Categorie + "\r\n\r\n" +
+                "Publisher: " + game.Publisher + "\r\n\r\n" +
+                "USK: " + game.Usk;
+        }
+    }
+}

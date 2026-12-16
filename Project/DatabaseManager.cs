@@ -97,6 +97,7 @@ namespace Project
                                     reader.GetBoolean("favourite"),
                                     reader.GetInt32("user")
                                  );
+                                newGame.Id = reader.GetInt32("id");
                                 _gamesList.Add(newGame);
                             }
                         }
