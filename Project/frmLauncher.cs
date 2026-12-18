@@ -10,7 +10,7 @@ namespace Project
 
         public int selectedGameId = -1;
 
-        DatabaseManager database;
+       internal DatabaseManager database;
 
         public frmLauncher()
         {

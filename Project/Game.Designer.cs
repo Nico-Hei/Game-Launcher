@@ -33,6 +33,8 @@
             pbGameIcon = new PictureBox();
             contextMenuStrip1 = new ContextMenuStrip(components);
             startGameToolStripMenuItem = new ToolStripMenuItem();
+            addToFavouritesToolStripMenuItem = new ToolStripMenuItem();
+            lblFavourite = new Label();
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).BeginInit();
             contextMenuStrip1.SuspendLayout();
             SuspendLayout();
@@ -64,15 +66,37 @@
             // 
             // contextMenuStrip1
             // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { startGameToolStripMenuItem });
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { startGameToolStripMenuItem, addToFavouritesToolStripMenuItem });
             contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(133, 26);
+            contextMenuStrip1.Size = new Size(166, 48);
             // 
             // startGameToolStripMenuItem
             // 
             startGameToolStripMenuItem.Name = "startGameToolStripMenuItem";
-            startGameToolStripMenuItem.Size = new Size(132, 22);
+            startGameToolStripMenuItem.Size = new Size(165, 22);
             startGameToolStripMenuItem.Text = "Start Game";
+            // 
+            // addToFavouritesToolStripMenuItem
+            // 
+            addToFavouritesToolStripMenuItem.Name = "addToFavouritesToolStripMenuItem";
+            addToFavouritesToolStripMenuItem.Size = new Size(165, 22);
+            addToFavouritesToolStripMenuItem.Text = "Add to favourites";
+            addToFavouritesToolStripMenuItem.Click += addToFavouritesToolStripMenuItem_Click;
+            // 
+            // lblFavourite
+            // 
+            lblFavourite.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblFavourite.AutoSize = true;
+            lblFavourite.BackColor = Color.Transparent;
+            lblFavourite.Cursor = Cursors.Hand;
+            lblFavourite.Font = new Font("Microsoft Sans Serif", 8.25F);
+            lblFavourite.ForeColor = Color.Gold;
+            lblFavourite.Location = new Point(178, 11);
+            lblFavourite.Name = "lblFavourite";
+            lblFavourite.Size = new Size(16, 13);
+            lblFavourite.TabIndex = 2;
+            lblFavourite.Text = "☆\r\n";
+            lblFavourite.Click += lblFavourite_Click;
             // 
             // Game
             // 
@@ -80,6 +104,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Blue;
             ContextMenuStrip = contextMenuStrip1;
+            Controls.Add(lblFavourite);
             Controls.Add(pbGameIcon);
             Controls.Add(lblGameTitle);
             Margin = new Padding(2);
@@ -90,6 +115,7 @@
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).EndInit();
             contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -98,5 +124,7 @@
         private PictureBox pbGameIcon;
         private ContextMenuStrip contextMenuStrip1;
         private ToolStripMenuItem startGameToolStripMenuItem;
+        private ToolStripMenuItem addToFavouritesToolStripMenuItem;
+        private Label lblFavourite;
     }
 }

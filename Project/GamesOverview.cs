@@ -32,7 +32,29 @@ namespace Project
                 flpGames.Controls.Add(game);
             }
         }
+        public void sortGames()
+        {
+            // Sort favourites first and then alphabetically
+            _gamesList.Sort((a, b) =>
+            {
+                int result = b.Favourite.CompareTo(a.Favourite);
 
+                if (result == 0)
+                {
+                    return string.Compare(a.GameTitle, b.GameTitle, true);
+                }
+
+                return result;
+            });
+
+            // Update the game overview
+            flpGames.Controls.Clear();
+
+            foreach (Game game in _gamesList)
+            {
+                flpGames.Controls.Add(game);
+            }
+        }
 
         private void btnAddGame_Click(object sender, EventArgs e)
         {
@@ -83,17 +105,7 @@ namespace Project
                 {
                     _gamesList.Add(newGame);
 
-                    // Sort games alphabetically
-                    _gamesList.Sort((a, b) =>
-                        string.Compare(a.GameTitle, b.GameTitle, true));
-
-                    // Update game overview
-                    flpGames.Controls.Clear();
-
-                    foreach (Game game in _gamesList)
-                    {
-                        flpGames.Controls.Add(game);
-                    }
+                    sortGames();
 
                     MessageBox.Show("Game added successfully.");
                 }

@@ -76,7 +76,11 @@ namespace Project
                 try
                 {
                     connection.Open();
-                    string _selectCommand = "SELECT * FROM Games WHERE user = @user ORDER BY title ASC";
+                    string _selectCommand = """
+                    SELECT * FROM Games
+                    WHERE user = @user
+                    ORDER BY favourite DESC, title ASC;
+                    """;
 
                     using (MySqlCommand selectCommand = new MySqlCommand(_selectCommand, connection))
                     {
@@ -97,9 +101,11 @@ namespace Project
                                     reader.GetBoolean("favourite"),
                                     reader.GetInt32("user")
                                  );
+                                newGame.Id = reader.GetInt32("id");
                                 _gamesList.Add(newGame);
                             }
                         }
+
                     }
 
                     connection.Close();
@@ -161,6 +167,35 @@ namespace Project
                 catch (Exception e)
                 {
                     MessageBox.Show($"Fehler beim Hinzufügen des Spiels: {e.Message}");
+                    return false;
+                }
+            }
+        }
+        public bool addFavourite(int gameID, int userID)
+        {
+            using (MySqlConnection connection = new MySqlConnection(_dbLogin))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string updateCommand = """
+                UPDATE Games
+                SET favourite = TRUE
+                WHERE id = @id AND user = @user;
+                """;
+
+                    using (MySqlCommand command = new MySqlCommand(updateCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameID);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        return command.ExecuteNonQuery() == 1;
+                    }
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show(e.Message);
                     return false;
                 }
             }

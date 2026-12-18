@@ -75,7 +75,11 @@ namespace Project
             lblGameTitle.BorderStyle = BorderStyle.None;
             lblGameTitle.TextAlign = ContentAlignment.MiddleCenter;
             lblGameTitle.BringToFront();
-
+            lblFavourite.Parent = pbGameIcon;
+            lblFavourite.Location = new Point(
+                pbGameIcon.Width - lblFavourite.Width - 5, 5);
+            lblFavourite.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblFavourite.BringToFront();
             if (System.IO.File.Exists(_path))
             {
                 using var icon = Icon.ExtractIcon(_path, 0, 256)
@@ -101,6 +105,7 @@ namespace Project
                     pbGameIcon.Image = bitmap.Clone(crop, bitmap.PixelFormat);
                 }
             }
+            showFavourite();
         }
         private async void lblGameTitle_Click(object sender, EventArgs e)
         {
@@ -149,13 +154,56 @@ namespace Project
 
         private void startGameToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
             startGame();
         }
 
         private void Game_DoubleClick(object sender, EventArgs e)
         {
             startGame();
+        }
+        private void showFavourite()
+        {
+            if (_favourite)
+            {
+                lblFavourite.Text = "★";
+            }
+            else
+            {
+                lblFavourite.Text = "☆";
+            }
+        }
+        
+        private void addToFavouritesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_favourite == true)
+            {
+                MessageBox.Show("Game is already a favourite.");
+                return;
+            }
+
+            frmLauncher form = (frmLauncher)this.FindForm();
+
+            if (form.database.addFavourite(_id, _userID))
+            {
+                _favourite = true;
+                showFavourite();
+
+                GamesOverview overview = form.Controls
+                    .OfType<GamesOverview>().FirstOrDefault();
+
+                if (overview != null)
+                {
+                    overview.sortGames();
+                }
+
+                MessageBox.Show("Game added to favourites.");
+            }
+        }
+
+        private void lblFavourite_Click(object sender, EventArgs e)
+        {
+            addToFavouritesToolStripMenuItem_Click(sender, e);
         }
     }
 }
