@@ -49,15 +49,56 @@ namespace Project
             _usk = usk;
             _favourite = favourite;
             _userID = userID;
-
+           pbGameIcon.Click += lblGameTitle_Click;
+            pbGameIcon.Disposed += (s, e) => pbGameIcon.Image?.Dispose();
             this.BackColor = Color.Black;
+            lblGameTitle.BringToFront();
         }
 
         private void Game_Load(object sender, EventArgs e)
         {
-            lblGameTitle.Text = _gameTitle;
-        }
+            this.Padding = new Padding(3);
 
+            pbGameIcon.Dock = DockStyle.Fill;
+            pbGameIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+
+            lblGameTitle.Parent = pbGameIcon;
+            lblGameTitle.AutoSize = false;
+            lblGameTitle.Dock = DockStyle.Bottom;
+            lblGameTitle.Height = 28;
+            lblGameTitle.Text = _gameTitle;
+            lblGameTitle.BackColor = Color.FromArgb(20, 28, 42);
+            lblGameTitle.ForeColor = Color.White;
+            lblGameTitle.BorderStyle = BorderStyle.None;
+            lblGameTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblGameTitle.BringToFront();
+
+            if (System.IO.File.Exists(_path))
+            {
+                using var icon = Icon.ExtractIcon(_path, 0, 256)
+                    ?? Icon.ExtractAssociatedIcon(_path);
+
+                if (icon != null)
+                {
+                    using var bitmap = icon.ToBitmap();
+
+                    float scale = Math.Max(
+                        (float)pbGameIcon.Width / bitmap.Width,
+                        (float)pbGameIcon.Height / bitmap.Height);
+
+                    int w = (int)(pbGameIcon.Width / scale);
+                    int h = (int)(pbGameIcon.Height / scale);
+
+                    Rectangle crop = new Rectangle(
+                        (bitmap.Width - w) / 2,
+                        (bitmap.Height - h) / 2,
+                        w, h);
+
+                    pbGameIcon.Image?.Dispose();
+                    pbGameIcon.Image = bitmap.Clone(crop, bitmap.PixelFormat);
+                }
+            }
+        }
         private async void lblGameTitle_Click(object sender, EventArgs e)
         {
             frmLauncher form = (frmLauncher)this.FindForm();
