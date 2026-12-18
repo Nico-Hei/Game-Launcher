@@ -28,9 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             lblGameTitle = new Label();
             pbGameIcon = new PictureBox();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            startGameToolStripMenuItem = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).BeginInit();
+            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // lblGameTitle
@@ -56,19 +60,35 @@
             pbGameIcon.SizeMode = PictureBoxSizeMode.Zoom;
             pbGameIcon.TabIndex = 1;
             pbGameIcon.TabStop = false;
+            pbGameIcon.Click += pbGameIcon_Click;
+            // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { startGameToolStripMenuItem });
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(133, 26);
+            // 
+            // startGameToolStripMenuItem
+            // 
+            startGameToolStripMenuItem.Name = "startGameToolStripMenuItem";
+            startGameToolStripMenuItem.Size = new Size(132, 22);
+            startGameToolStripMenuItem.Text = "Start Game";
             // 
             // Game
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Blue;
+            ContextMenuStrip = contextMenuStrip1;
             Controls.Add(pbGameIcon);
             Controls.Add(lblGameTitle);
             Margin = new Padding(2);
             Name = "Game";
             Size = new Size(200, 120);
             Load += Game_Load;
+            DoubleClick += Game_DoubleClick;
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).EndInit();
+            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -76,5 +96,7 @@
 
         private Label lblGameTitle;
         private PictureBox pbGameIcon;
+        private ContextMenuStrip contextMenuStrip1;
+        private ToolStripMenuItem startGameToolStripMenuItem;
     }
 }

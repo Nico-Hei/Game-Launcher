@@ -100,5 +100,14 @@ namespace Project
             }
         }
 
+        private void flpGames_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void flpGames_DoubleClick(object sender, EventArgs e)
+        {
+
+        }
     }
 }

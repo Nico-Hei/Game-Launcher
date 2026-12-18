@@ -49,10 +49,13 @@ namespace Project
             _usk = usk;
             _favourite = favourite;
             _userID = userID;
-           pbGameIcon.Click += lblGameTitle_Click;
+            pbGameIcon.Click += lblGameTitle_Click;
             pbGameIcon.Disposed += (s, e) => pbGameIcon.Image?.Dispose();
             this.BackColor = Color.Black;
             lblGameTitle.BringToFront();
+            startGameToolStripMenuItem.Click += startGameToolStripMenuItem_Click;
+            pbGameIcon.DoubleClick += Game_DoubleClick;
+            lblGameTitle.DoubleClick += Game_DoubleClick;
         }
 
         private void Game_Load(object sender, EventArgs e)
@@ -112,6 +115,47 @@ namespace Project
             }
 
             this.BackColor = Color.Black;
+        }
+
+        private void pbGameIcon_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void startGame()
+        {
+            if (System.IO.File.Exists(_path))
+            {
+                try
+                {
+                    System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo
+                        {
+                            FileName = _path,
+                            WorkingDirectory = System.IO.Path.GetDirectoryName(_path),
+                            UseShellExecute = true
+                        });
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show(e.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Game not found.");
+            }
+        }
+
+        private void startGameToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            
+            startGame();
+        }
+
+        private void Game_DoubleClick(object sender, EventArgs e)
+        {
+            startGame();
         }
     }
 }
