@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.ComponentModel;
 
 namespace Project
 {
@@ -58,7 +52,7 @@ namespace Project
             lblGameTitle.DoubleClick += Game_DoubleClick;
         }
 
-        private void Game_Load(object sender, EventArgs e)
+        private void Game_Load(object sender, EventArgs e) // Set up the game tile and load its icon
         {
             this.Padding = new Padding(3);
 
@@ -111,6 +105,15 @@ namespace Project
         {
             frmLauncher form = (frmLauncher)this.FindForm();
 
+            // Deselect the game if it is already selected
+            if (form.selectedGameId == _id)
+            {
+                form.selectedGameId = -1;
+                this.BackColor = Color.Black;
+                return;
+            }
+
+            // Select the game
             form.selectedGameId = _id;
             this.BackColor = Color.Red;
 
@@ -122,12 +125,8 @@ namespace Project
             this.BackColor = Color.Black;
         }
 
-        private void pbGameIcon_Click(object sender, EventArgs e)
-        {
 
-        }
-
-        private void startGame()
+        public void startGame() // Start the game using its executable file
         {
             if (System.IO.File.Exists(_path))
             {
@@ -162,7 +161,7 @@ namespace Project
         {
             startGame();
         }
-        private void showFavourite()
+        private void showFavourite() // Update the favourite star icon
         {
             if (_favourite)
             {
@@ -174,9 +173,9 @@ namespace Project
             }
         }
         
-        private void addToFavouritesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void addToFavouritesToolStripMenuItem_Click(object sender, EventArgs e) // Save the favourite status and update the overview
         {
-            if (_favourite == true)
+            if (_favourite)
             {
                 MessageBox.Show("Game is already a favourite.");
                 return;

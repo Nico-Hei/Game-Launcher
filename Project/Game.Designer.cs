@@ -62,7 +62,7 @@
             pbGameIcon.SizeMode = PictureBoxSizeMode.Zoom;
             pbGameIcon.TabIndex = 1;
             pbGameIcon.TabStop = false;
-            pbGameIcon.Click += pbGameIcon_Click;
+            
             // 
             // contextMenuStrip1
             // 

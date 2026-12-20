@@ -27,6 +27,21 @@ namespace Project
 
         private void GamesOverview_Load(object sender, EventArgs e)
         {
+            flpGames.AutoScroll = true;
+            flpGames.WrapContents = true;
+            flpGames.FlowDirection = FlowDirection.LeftToRight;
+
+            // Adjust the game overview to the available space
+            flpGames.Location = new Point(4, 30);
+
+            flpGames.Size = new Size(
+                this.ClientSize.Width - 8,
+                this.ClientSize.Height - 34
+            );
+
+            flpGames.Anchor = AnchorStyles.Top | AnchorStyles.Bottom
+                            | AnchorStyles.Left | AnchorStyles.Right;
+
             foreach (Game game in _gamesList)
             {
                 flpGames.Controls.Add(game);
@@ -56,7 +71,7 @@ namespace Project
             }
         }
 
-        private void btnAddGame_Click(object sender, EventArgs e)
+        private void btnAddGame_Click(object sender, EventArgs e) // Select and add a new game
         {
             using (OpenFileDialog dialog = new OpenFileDialog())
             {
@@ -109,17 +124,29 @@ namespace Project
 
                     MessageBox.Show("Game added successfully.");
                 }
+                else
+                {
+                    MessageBox.Show("Game already exists or could not be added.");
+                }
             }
         }
 
-        private void flpGames_Paint(object sender, PaintEventArgs e)
+
+        private void btnStartGame_Click(object sender, EventArgs e) 
         {
+            frmLauncher form = (frmLauncher)this.FindForm();
 
-        }
+            // Find and start the selected game
+            foreach (Game game in _gamesList)
+            {
+                if (game.Id == form.selectedGameId)
+                {
+                    game.startGame();
+                    return;
+                }
+            }
 
-        private void flpGames_DoubleClick(object sender, EventArgs e)
-        {
-
+            MessageBox.Show("Please select a game first.");
         }
     }
 }

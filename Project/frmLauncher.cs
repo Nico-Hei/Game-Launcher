@@ -30,6 +30,8 @@ namespace Project
                 database.loadGames(_userID, gamesList);
 
                 GamesOverview _gamesOverview = new GamesOverview(gamesList, database, _userID);
+                _gamesOverview.Dock = DockStyle.Fill;
+
                 this.Controls.Add(_gamesOverview);
 
             } catch

@@ -51,7 +51,7 @@ namespace Project
             }
         }
 
-        void createTable()
+        void createTable() // Create the games table if it does not exist
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
@@ -69,7 +69,7 @@ namespace Project
             }
         }
 
-        public void loadGames(int _userID, List<Game> _gamesList)
+        public void loadGames(int _userID, List<Game> _gamesList) 	// Load all games belonging to the current user
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
@@ -116,7 +116,7 @@ namespace Project
                 }
             }
         }
-        public bool addGame(Game game)
+        public bool addGame(Game game) // Add a new game and prevent duplicate entries
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
@@ -171,7 +171,7 @@ namespace Project
                 }
             }
         }
-        public bool addFavourite(int gameID, int userID)
+        public bool addFavourite(int gameID, int userID) // Update the favourite status in the database
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
