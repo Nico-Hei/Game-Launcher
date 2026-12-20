@@ -4,7 +4,7 @@
 ### Annabell 
 - Add Game to favourites (Addionnal)
 - Start Game
-- Add Game to DB 
+- Add Game to DB ✅
 ### Fatima
 - Remove Game from favourites (Additionnal, own userstory)
 - Remove Game from DB
