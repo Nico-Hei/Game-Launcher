@@ -12,7 +12,7 @@
 ### Nico
 - Inventory Overview ✅
 - Db User Story ✅
-- Search Game (Only with DB User Story) (Additionnal)
+- Search Game (Only with DB User Story) (Additionnal) ✅
 
 ## Authors:
 - Annabell
