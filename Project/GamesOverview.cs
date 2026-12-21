@@ -14,6 +14,8 @@ namespace Project
         DatabaseManager _database;
         int _userID;
 
+        bool _searching = false;
+
         internal GamesOverview(List<Game> gamesList,
                          DatabaseManager database,
                          int userID)
@@ -89,14 +91,8 @@ namespace Project
                     _gamesList.Sort((a, b) =>
                         string.Compare(a.GameTitle, b.GameTitle, true));
 
-                    // Update game overview
-                    flpGames.Controls.Clear();
-
-                    foreach (Game game in _gamesList)
-                    {
-                        flpGames.Controls.Add(game);
-                    }
                     RefreshGameOrder();
+
                     MessageBox.Show("Game added successfully.");
                 }
             }
@@ -123,13 +119,25 @@ namespace Project
                 return string.Compare(a.GameTitle, b.GameTitle, true);
             });
 
+            UpdateGamesOverview();
+        }
+
+        private void tbxSearch_TextChanged(object sender, EventArgs e)
+        {
+            UpdateGamesOverview();
+        }
+
+        private void UpdateGamesOverview()
+        {
             flpGames.Controls.Clear();
 
             foreach (Game game in _gamesList)
             {
-                flpGames.Controls.Add(game);
+                if (game.GameTitle.Contains(tbxSearch.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    flpGames.Controls.Add(game);
+                }
             }
         }
-
     }
 }
