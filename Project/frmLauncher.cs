@@ -8,7 +8,7 @@ namespace Project
 
         int _userID = 0;
 
-        public int selectedGameId = -1;
+        public int _selectedGameId = -1;
 
 
         DatabaseManager database;

@@ -40,7 +40,7 @@ namespace Project
             flpGames.Location = new Point(0, 29);
             flpGames.Margin = new Padding(2);
             flpGames.Name = "flpGames";
-            flpGames.Size = new Size(549, 469);
+            flpGames.Size = new Size(685, 469);
             flpGames.TabIndex = 0;
             // 
             // btnAddGame
@@ -67,12 +67,13 @@ namespace Project
             // 
             // tbxSearch
             // 
+            tbxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             tbxSearch.Location = new Point(195, 3);
+            tbxSearch.MaximumSize = new Size(490, 23);
             tbxSearch.MaxLength = 45;
             tbxSearch.Name = "tbxSearch";
             tbxSearch.PlaceholderText = "Search for Game";
-            tbxSearch.Size = new Size(585, 23);
-            tbxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tbxSearch.Size = new Size(490, 23);
             tbxSearch.TabIndex = 2;
             tbxSearch.TextChanged += tbxSearch_TextChanged;
             // 
@@ -86,7 +87,7 @@ namespace Project
             Controls.Add(btnAddGame);
             Controls.Add(flpGames);
             Name = "GamesOverview";
-            Size = new Size(784, 500);
+            Size = new Size(787, 500);
             Load += GamesOverview_Load;
             ResumeLayout(false);
             PerformLayout();

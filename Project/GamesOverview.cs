@@ -18,8 +18,6 @@ namespace Project
         private GameDetails _gameDetails = new GameDetails();
         private Game? _selectedGame;
 
-        bool _searching = false;
-
         internal GamesOverview(List<Game> gamesList,
                          DatabaseManager database,
                          int userID)
@@ -274,11 +272,6 @@ namespace Project
             }
 
             MessageBox.Show("Please select a game first.");
-        }
-
-        public void RemoveGameControl(Game game)
-        {
-            flpGames.Controls.Remove(game);
         }
 
         public void RefreshGameOrder()

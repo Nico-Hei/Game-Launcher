@@ -15,6 +15,8 @@ namespace Project
         bool _favourite = false;
         int _userID;
 
+        DatabaseManager database = new DatabaseManager();
+
         [DesignerSerializationVisibility(
             DesignerSerializationVisibility.Hidden)]
         public int Id
@@ -202,7 +204,7 @@ namespace Project
 
             if (_favourite)
             {
-                if (!form.database.removeFavourite(_id, _userID))
+                if (!database.removeFavourite(_id, _userID))
                 {
                     return;
                 }
@@ -211,7 +213,7 @@ namespace Project
             }
             else
             {
-                if (!form.database.addFavourite(_id, _userID))
+                if (!database.addFavourite(_id, _userID))
                 {
                     return;
                 }
