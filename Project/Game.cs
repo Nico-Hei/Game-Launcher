@@ -47,7 +47,6 @@ namespace Project
             pbGameIcon.Disposed += (s, e) => pbGameIcon.Image?.Dispose();
             this.BackColor = Color.Black;
             lblGameTitle.BringToFront();
-            startGameToolStripMenuItem.Click += startGameToolStripMenuItem_Click;
             pbGameIcon.DoubleClick += Game_DoubleClick;
             lblGameTitle.DoubleClick += Game_DoubleClick;
         }
@@ -151,11 +150,7 @@ namespace Project
             }
         }
 
-        private void startGameToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-            startGame();
-        }
+       
 
         private void Game_DoubleClick(object sender, EventArgs e)
         {
@@ -172,8 +167,9 @@ namespace Project
                 lblFavourite.Text = "☆";
             }
         }
-        
-        private void addToFavouritesToolStripMenuItem_Click(object sender, EventArgs e) // Save the favourite status and update the overview
+
+        // Save the favourite status and update the overview
+        private void lblFavourite_Click(object sender, EventArgs e)
         {
             if (_favourite)
             {
@@ -198,11 +194,6 @@ namespace Project
 
                 MessageBox.Show("Game added to favourites.");
             }
-        }
-
-        private void lblFavourite_Click(object sender, EventArgs e)
-        {
-            addToFavouritesToolStripMenuItem_Click(sender, e);
         }
     }
 }

@@ -31,12 +31,8 @@
             components = new System.ComponentModel.Container();
             lblGameTitle = new Label();
             pbGameIcon = new PictureBox();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            startGameToolStripMenuItem = new ToolStripMenuItem();
-            addToFavouritesToolStripMenuItem = new ToolStripMenuItem();
             lblFavourite = new Label();
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).BeginInit();
-            contextMenuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // lblGameTitle
@@ -63,25 +59,7 @@
             pbGameIcon.TabIndex = 1;
             pbGameIcon.TabStop = false;
             
-            // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.Items.AddRange(new ToolStripItem[] { startGameToolStripMenuItem, addToFavouritesToolStripMenuItem });
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(166, 48);
-            // 
-            // startGameToolStripMenuItem
-            // 
-            startGameToolStripMenuItem.Name = "startGameToolStripMenuItem";
-            startGameToolStripMenuItem.Size = new Size(165, 22);
-            startGameToolStripMenuItem.Text = "Start Game";
-            // 
-            // addToFavouritesToolStripMenuItem
-            // 
-            addToFavouritesToolStripMenuItem.Name = "addToFavouritesToolStripMenuItem";
-            addToFavouritesToolStripMenuItem.Size = new Size(165, 22);
-            addToFavouritesToolStripMenuItem.Text = "Add to favourites";
-            addToFavouritesToolStripMenuItem.Click += addToFavouritesToolStripMenuItem_Click;
+            
             // 
             // lblFavourite
             // 
@@ -103,7 +81,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Blue;
-            ContextMenuStrip = contextMenuStrip1;
+           
             Controls.Add(lblFavourite);
             Controls.Add(pbGameIcon);
             Controls.Add(lblGameTitle);
@@ -113,7 +91,6 @@
             Load += Game_Load;
             DoubleClick += Game_DoubleClick;
             ((System.ComponentModel.ISupportInitialize)pbGameIcon).EndInit();
-            contextMenuStrip1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -122,9 +99,6 @@
 
         private Label lblGameTitle;
         private PictureBox pbGameIcon;
-        private ContextMenuStrip contextMenuStrip1;
-        private ToolStripMenuItem startGameToolStripMenuItem;
-        private ToolStripMenuItem addToFavouritesToolStripMenuItem;
         private Label lblFavourite;
     }
 }
