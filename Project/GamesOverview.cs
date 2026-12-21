@@ -15,6 +15,9 @@ namespace Project
         DatabaseManager _database;
         int _userID;
 
+        private GameDetails _gameDetails = new GameDetails();
+        private Game? _selectedGame;
+
         bool _searching = false;
 
         internal GamesOverview(List<Game> gamesList,
@@ -26,6 +29,27 @@ namespace Project
             _gamesList = gamesList;
             _database = database;
             _userID = userID;
+
+            // NEU: Detailbereich rechts hinzufügen
+            int oldWidth = this.Width;
+
+            this.Width = oldWidth + 330;
+
+            _gameDetails.Location = new Point(oldWidth, 0);
+            _gameDetails.Width = 320;
+            _gameDetails.Height = this.Height;
+
+            this.Controls.Add(_gameDetails);
+
+            _gameDetails.BringToFront();
+            _gameDetails.Visible = true;
+
+            // NEU: Buttons verbinden
+            _gameDetails.btnRemoveGame.Click +=
+                BtnRemoveGame_Click;
+
+            _gameDetails.btnRemoveFavourite.Click +=
+                BtnRemoveFavourite_Click;
         }
 
         private void GamesOverview_Load(object sender, EventArgs e)
@@ -44,6 +68,10 @@ namespace Project
 
             flpGames.Anchor = AnchorStyles.Top | AnchorStyles.Bottom
                             | AnchorStyles.Left | AnchorStyles.Right;
+            foreach (Game game in _gamesList)
+            {
+                flpGames.Controls.Add(game);
+            }
 
             RefreshGameOrder();
         }
@@ -51,6 +79,112 @@ namespace Project
         public void sortGames()
         {
             RefreshGameOrder();
+        }
+        // NEU: Ausgewähltes Spiel anzeigen
+        public void ShowSelectedGame(int gameId)
+        {
+            _selectedGame = null;
+
+            foreach (Game game in _gamesList)
+            {
+                if (game.Id == gameId &&
+                    game.UserID == _userID &&
+                    game.Id > 0)
+                {
+                    _selectedGame = game;
+                    break;
+                }
+            }
+
+            _gameDetails.ShowDetails(_selectedGame);
+        }
+
+        // Spiel aus der Übersicht entfernen
+        public void RemoveGameControl(Game game)
+        {
+            flpGames.Controls.Remove(game);
+        }
+
+        // Favoriten und Spiele sortieren
+       
+
+        // NEU: Remove Game
+        private void BtnRemoveGame_Click(
+            object? sender, EventArgs e)
+        {
+            if (_selectedGame == null)
+            {
+                MessageBox.Show("Bitte wähle ein Spiel aus.");
+                return;
+            }
+
+            Game game = _selectedGame;
+
+            DialogResult answer = MessageBox.Show(
+                "Möchtest du " + game.GameTitle +
+                " wirklich entfernen?",
+                "Spiel entfernen",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            if (answer != DialogResult.Yes)
+            {
+                return;
+            }
+
+            if (_database.removeGame(game.Id, _userID))
+            {
+                _gamesList.Remove(game);
+
+                RemoveGameControl(game);
+
+                _selectedGame = null;
+
+                frmLauncher? form =
+                    this.FindForm() as frmLauncher;
+
+                if (form != null)
+                {
+                    form.selectedGameId = -1;
+                }
+
+                game.Dispose();
+
+                _gameDetails.ShowDetails(null);
+
+                MessageBox.Show(
+                    "Spiel erfolgreich entfernt.");
+            }
+        }
+
+        // NEU: Remove Favourite
+        private void BtnRemoveFavourite_Click(
+            object? sender, EventArgs e)
+        {
+            if (_selectedGame == null)
+            {
+                MessageBox.Show("Bitte wähle ein Spiel aus.");
+                return;
+            }
+
+            if (_selectedGame.Favourite == false)
+            {
+                MessageBox.Show(
+                    "Dieses Spiel ist kein Favorit.");
+
+                return;
+            }
+
+            if (_database.removeFavourite(
+                _selectedGame.Id, _userID))
+            {
+                _selectedGame.SetFavourite(false);
+
+                RefreshGameOrder();
+
+                _gameDetails.ShowDetails(_selectedGame);
+            }
         }
 
         private void btnAddGame_Click(object sender, EventArgs e)
@@ -68,7 +202,9 @@ namespace Project
                 }
 
                 string path = dialog.FileName;
-                string title = System.IO.Path.GetFileNameWithoutExtension(path);
+
+                string title =
+                    System.IO.Path.GetFileNameWithoutExtension(path);
 
                 // Check if the file exists
                 if (!System.IO.File.Exists(path))
@@ -78,9 +214,12 @@ namespace Project
                 }
 
                 // Check file extension
-                if (System.IO.Path.GetExtension(path).ToLower() != ".exe")
+                if (System.IO.Path.GetExtension(path).ToLower()
+                    != ".exe")
                 {
-                    MessageBox.Show("Please select an executable file.");
+                    MessageBox.Show(
+                        "Please select an executable file.");
+
                     return;
                 }
 
@@ -103,6 +242,13 @@ namespace Project
                     _gamesList.Add(newGame);
 
                     sortGames();
+                    // Sort games alphabetically
+                    _gamesList.Sort((a, b) =>
+                        string.Compare(
+                            a.GameTitle, b.GameTitle, true));
+
+
+                    RefreshGameOrder();
 
                     MessageBox.Show("Game added successfully.");
                 }
@@ -172,5 +318,6 @@ namespace Project
                 }
             }
         }
+
     }
 }

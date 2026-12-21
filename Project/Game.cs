@@ -14,12 +14,15 @@ namespace Project
         int _usk = 0;
         bool _favourite = false;
         int _userID;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+
+        [DesignerSerializationVisibility(
+            DesignerSerializationVisibility.Hidden)]
         public int Id
         {
             get { return _id; }
             set { _id = value; }
         }
+
         public string GameTitle => _gameTitle;
         public DateTime InstDate => _instDate;
         public DateTime LastPlayed => _lastPlayed;
@@ -30,15 +33,15 @@ namespace Project
         public bool Favourite => _favourite;
         public int UserID => _userID;
 
-
         public void SetFavourite(bool favourite)
         {
             _favourite = favourite;
             showFavourite();
         }
+
         public Game(string gameTitle, DateTime instDate,
-    DateTime lastPlayed, string path, string categorie,
-    string publisher, int usk, bool favourite, int userID)
+            DateTime lastPlayed, string path, string categorie,
+            string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
@@ -127,8 +130,6 @@ namespace Project
 
             // Select the game
             form.selectedGameId = _id;
-
-            form.ShowGameDetails();
 
             this.BackColor = Color.Red;
 

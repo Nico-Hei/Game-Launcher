@@ -1,4 +1,4 @@
-using Project;
+using System.ComponentModel;
 
 namespace Project
 {
@@ -10,12 +10,42 @@ namespace Project
 
         public int selectedGameId = -1;
 
-       internal DatabaseManager database;
+
+        DatabaseManager database;
+
+        // NEU
+        private GamesOverview? _overview;
+
+
+        [DesignerSerializationVisibility(
+            DesignerSerializationVisibility.Hidden)]
+        public int selectedGameId
+        {
+            get
+            {
+                return _selectedGameId;
+            }
+
+            set
+            {
+                _selectedGameId = value;
+
+                if (_overview != null)
+                {
+                    _overview.ShowSelectedGame(_selectedGameId);
+                }
+            }
+        }
 
         public frmLauncher()
         {
             InitializeComponent();
             database = new DatabaseManager();
+        }
+
+        private void frmLauncher_Load(object sender, EventArgs e)
+        {
+
         }
 
         private void btnLogin_Click(object sender, EventArgs e)
@@ -29,15 +59,23 @@ namespace Project
 
                 database.loadGames(_userID, gamesList);
 
-                GamesOverview _gamesOverview = new GamesOverview(gamesList, database, _userID);
-                _gamesOverview.Dock = DockStyle.Fill;
+                GamesOverview _gamesOverview =
+                    new GamesOverview(gamesList, database, _userID);
 
                 this.Controls.Add(_gamesOverview);
-                InitializeGameDetails(_gamesOverview);
 
-            } catch
+                
+                _overview = _gamesOverview;
+
+                this.ClientSize = new System.Drawing.Size(
+    _gamesOverview.Width + 10,
+    _gamesOverview.Height + 10);
+
+            }
+            catch
             {
-                MessageBox.Show("Bitte gebe eine Valide User ID (Eine einstellige Zahl) an!");
+                MessageBox.Show(
+                    "Bitte gebe eine Valide User ID (Eine einstellige Zahl) an!");
             }
         }
     }
