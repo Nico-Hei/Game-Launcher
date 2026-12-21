@@ -20,12 +20,15 @@ namespace Project
         int _usk = 0;
         bool _favourite = false;
         int _userID;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+
+        [DesignerSerializationVisibility(
+            DesignerSerializationVisibility.Hidden)]
         public int Id
         {
             get { return _id; }
             set { _id = value; }
         }
+
         public string GameTitle => _gameTitle;
         public DateTime InstDate => _instDate;
         public DateTime LastPlayed => _lastPlayed;
@@ -35,7 +38,6 @@ namespace Project
         public int Usk => _usk;
         public bool Favourite => _favourite;
         public int UserID => _userID;
-
 
         public void SetFavourite(bool favourite)
         {
@@ -50,9 +52,10 @@ namespace Project
                 lblGameTitle.Text = _gameTitle;
             }
         }
+
         public Game(string gameTitle, DateTime instDate,
-    DateTime lastPlayed, string path, string categorie,
-    string publisher, int usk, bool favourite, int userID)
+            DateTime lastPlayed, string path, string categorie,
+            string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
@@ -76,7 +79,8 @@ namespace Project
             SetFavourite(_favourite);
         }
 
-        private async void lblGameTitle_Click(object sender, EventArgs e)
+        private async void lblGameTitle_Click(
+            object sender, EventArgs e)
         {
             frmLauncher? form = this.FindForm() as frmLauncher;
 
@@ -86,8 +90,6 @@ namespace Project
             }
 
             form.selectedGameId = _id;
-
-            form.ShowGameDetails();
 
             this.BackColor = Color.Red;
 
@@ -103,8 +105,5 @@ namespace Project
 
             this.BackColor = Color.Black;
         }
-
-
-
     }
 }
