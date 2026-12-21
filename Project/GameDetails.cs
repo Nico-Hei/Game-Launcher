@@ -37,6 +37,9 @@ namespace Project
 
             // Remove Favourite Button
             btnRemoveFavourite.Text = "★ Remove Favourite";
+            btnRemoveFavourite.BackColor = Color.Yellow;
+            btnRemoveFavourite.ForeColor = Color.White;
+            btnRemoveFavourite.UseVisualStyleBackColor = false;
             btnRemoveFavourite.Dock = DockStyle.Bottom;
             btnRemoveFavourite.Height = 35;
             btnRemoveFavourite.Enabled = false;
