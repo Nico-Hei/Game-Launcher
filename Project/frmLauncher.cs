@@ -31,6 +31,7 @@ namespace Project
 
                 GamesOverview _gamesOverview = new GamesOverview(gamesList, database, _userID);
                 this.Controls.Add(_gamesOverview);
+                InitializeGameDetails(_gamesOverview);
 
             } catch
             {

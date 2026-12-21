@@ -33,7 +33,9 @@ namespace Project
             {
                 flpGames.Controls.Add(game);
             }
+            RefreshGameOrder();
         }
+
 
 
         private void btnAddGame_Click(object sender, EventArgs e)
@@ -89,12 +91,35 @@ namespace Project
                     _gamesList.Sort((a, b) =>
                         string.Compare(a.GameTitle, b.GameTitle, true));
 
-                    // Update game overview
-                    UpdateGamesOverview();
+                    RefreshGameOrder();
 
                     MessageBox.Show("Game added successfully.");
                 }
             }
+        }
+        public void RemoveGameControl(Game game)
+        {
+            flpGames.Controls.Remove(game);
+        }
+
+        public void RefreshGameOrder()
+        {
+            _gamesList.Sort((a, b) =>
+            {
+                if (a.Favourite == true && b.Favourite == false)
+                {
+                    return -1;
+                }
+
+                if (a.Favourite == false && b.Favourite == true)
+                {
+                    return 1;
+                }
+
+                return string.Compare(a.GameTitle, b.GameTitle, true);
+            });
+
+            UpdateGamesOverview();
         }
 
         private void tbxSearch_TextChanged(object sender, EventArgs e)
