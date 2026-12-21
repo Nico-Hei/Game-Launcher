@@ -33,6 +33,7 @@ namespace Project
                 _gamesOverview.Dock = DockStyle.Fill;
 
                 this.Controls.Add(_gamesOverview);
+                InitializeGameDetails(_gamesOverview);
 
             } catch
             {

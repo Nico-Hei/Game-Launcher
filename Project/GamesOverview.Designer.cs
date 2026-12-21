@@ -1,4 +1,5 @@
-﻿namespace Project
+﻿
+namespace Project
 {
     partial class GamesOverview
     {
@@ -31,6 +32,7 @@
             flpGames = new FlowLayoutPanel();
             btnAddGame = new Button();
             btnStartGame = new Button();
+            tbxSearch = new TextBox();
             SuspendLayout();
             // 
             // flpGames
@@ -38,7 +40,8 @@
             flpGames.Location = new Point(0, 29);
             flpGames.Margin = new Padding(2);
             flpGames.Name = "flpGames";
-            flpGames.Size = new Size(549, 271);
+            flpGames.Size = new Size(549, 469);
+            flpGames.TabIndex = 0;
             // 
             // btnAddGame
             // 
@@ -62,11 +65,23 @@
             btnStartGame.UseVisualStyleBackColor = true;
             btnStartGame.Click += btnStartGame_Click;
             // 
+            // tbxSearch
+            // 
+            tbxSearch.Location = new Point(195, 3);
+            tbxSearch.MaxLength = 45;
+            tbxSearch.Name = "tbxSearch";
+            tbxSearch.PlaceholderText = "Search for Game";
+            tbxSearch.Size = new Size(585, 23);
+            tbxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tbxSearch.TabIndex = 2;
+            tbxSearch.TextChanged += tbxSearch_TextChanged;
+            // 
             // GamesOverview
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(36, 36, 36);
+            Controls.Add(tbxSearch);
             Controls.Add(btnStartGame);
             Controls.Add(btnAddGame);
             Controls.Add(flpGames);
@@ -74,6 +89,7 @@
             Size = new Size(784, 500);
             Load += GamesOverview_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -81,5 +97,6 @@
         private FlowLayoutPanel flpGames;
         private Button btnAddGame;
         private Button btnStartGame;
+        private TextBox tbxSearch;
     }
 }

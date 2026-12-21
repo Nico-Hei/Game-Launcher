@@ -30,7 +30,15 @@ namespace Project
         public bool Favourite => _favourite;
         public int UserID => _userID;
 
-        public Game(string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
+
+        public void SetFavourite(bool favourite)
+        {
+            _favourite = favourite;
+            showFavourite();
+        }
+        public Game(string gameTitle, DateTime instDate,
+    DateTime lastPlayed, string path, string categorie,
+    string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
@@ -102,7 +110,12 @@ namespace Project
         }
         private async void lblGameTitle_Click(object sender, EventArgs e)
         {
-            frmLauncher form = (frmLauncher)this.FindForm();
+            frmLauncher? form = this.FindForm() as frmLauncher;
+
+            if (form == null)
+            {
+                return;
+            }
 
             // Deselect the game if it is already selected
             if (form.selectedGameId == _id)
@@ -114,11 +127,19 @@ namespace Project
 
             // Select the game
             form.selectedGameId = _id;
+
+            form.ShowGameDetails();
+
             this.BackColor = Color.Red;
 
             while (form.selectedGameId == _id)
             {
                 await Task.Delay(50);
+
+                if (IsDisposed || form.IsDisposed)
+                {
+                    return;
+                }
             }
 
             this.BackColor = Color.Black;
@@ -168,31 +189,40 @@ namespace Project
             }
         }
 
-        // Save the favourite status and update the overview
+        // Add or remove a game from favourites
         private void lblFavourite_Click(object sender, EventArgs e)
         {
-            if (_favourite)
+            frmLauncher? form = this.FindForm() as frmLauncher;
+
+            if (form == null)
             {
-                MessageBox.Show("Game is already a favourite.");
                 return;
             }
 
-            frmLauncher form = (frmLauncher)this.FindForm();
-
-            if (form.database.addFavourite(_id, _userID))
+            if (_favourite)
             {
-                _favourite = true;
-                showFavourite();
-
-                GamesOverview overview = form.Controls
-                    .OfType<GamesOverview>().FirstOrDefault();
-
-                if (overview != null)
+                if (!form.database.removeFavourite(_id, _userID))
                 {
-                    overview.sortGames();
+                    return;
                 }
 
-                MessageBox.Show("Game added to favourites.");
+                SetFavourite(false);
+            }
+            else
+            {
+                if (!form.database.addFavourite(_id, _userID))
+                {
+                    return;
+                }
+
+                SetFavourite(true);
+            }
+
+            GamesOverview overview = this.Parent.Parent as GamesOverview;
+
+            if (overview != null)
+            {
+                overview.sortGames();
             }
         }
     }

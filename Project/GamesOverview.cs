@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,6 +14,8 @@ namespace Project
         List<Game> _gamesList;
         DatabaseManager _database;
         int _userID;
+
+        bool _searching = false;
 
         internal GamesOverview(List<Game> gamesList,
                          DatabaseManager database,
@@ -42,36 +45,15 @@ namespace Project
             flpGames.Anchor = AnchorStyles.Top | AnchorStyles.Bottom
                             | AnchorStyles.Left | AnchorStyles.Right;
 
-            foreach (Game game in _gamesList)
-            {
-                flpGames.Controls.Add(game);
-            }
+            RefreshGameOrder();
         }
+
         public void sortGames()
         {
-            // Sort favourites first and then alphabetically
-            _gamesList.Sort((a, b) =>
-            {
-                int result = b.Favourite.CompareTo(a.Favourite);
-
-                if (result == 0)
-                {
-                    return string.Compare(a.GameTitle, b.GameTitle, true);
-                }
-
-                return result;
-            });
-
-            // Update the game overview
-            flpGames.Controls.Clear();
-
-            foreach (Game game in _gamesList)
-            {
-                flpGames.Controls.Add(game);
-            }
+            RefreshGameOrder();
         }
 
-        private void btnAddGame_Click(object sender, EventArgs e) // Select and add a new game
+        private void btnAddGame_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog dialog = new OpenFileDialog())
             {
@@ -131,8 +113,7 @@ namespace Project
             }
         }
 
-
-        private void btnStartGame_Click(object sender, EventArgs e) 
+        private void btnStartGame_Click(object sender, EventArgs e)
         {
             frmLauncher form = (frmLauncher)this.FindForm();
 
@@ -147,6 +128,49 @@ namespace Project
             }
 
             MessageBox.Show("Please select a game first.");
+        }
+
+        public void RemoveGameControl(Game game)
+        {
+            flpGames.Controls.Remove(game);
+        }
+
+        public void RefreshGameOrder()
+        {
+            _gamesList.Sort((a, b) =>
+            {
+                if (a.Favourite == true && b.Favourite == false)
+                {
+                    return -1;
+                }
+
+                if (a.Favourite == false && b.Favourite == true)
+                {
+                    return 1;
+                }
+
+                return string.Compare(a.GameTitle, b.GameTitle, true);
+            });
+
+            UpdateGamesOverview();
+        }
+
+        private void tbxSearch_TextChanged(object sender, EventArgs e)
+        {
+            UpdateGamesOverview();
+        }
+
+        private void UpdateGamesOverview()
+        {
+            flpGames.Controls.Clear();
+
+            foreach (Game game in _gamesList)
+            {
+                if (game.GameTitle.Contains(tbxSearch.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    flpGames.Controls.Add(game);
+                }
+            }
         }
     }
 }

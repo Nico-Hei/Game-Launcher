@@ -200,5 +200,92 @@ namespace Project
                 }
             }
         }
+    
+        
+        public bool removeGame(int gameId, int userID)
+        {
+            try
+            {
+                using (MySqlConnection connection =
+                    new MySqlConnection(_dbLogin))
+                {
+                    connection.Open();
+
+                    string deleteCommand = """
+                DELETE FROM Games
+                WHERE id = @id AND `user` = @user;
+                """;
+
+                    using (MySqlCommand command =
+                        new MySqlCommand(deleteCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameId);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Spiel nicht gefunden.");
+                            return false;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Datenbankfehler. Bitte lade die Bibliothek erneut.");
+
+                return false;
+            }
+        }
+        public bool removeFavourite(int gameId, int userID)
+        {
+            try
+            {
+                using (MySqlConnection connection =
+                    new MySqlConnection(_dbLogin))
+                {
+                    connection.Open();
+
+                    string updateCommand = """
+                UPDATE Games
+                SET favourite = 0
+                WHERE id = @id AND `user` = @user
+                AND favourite = 1;
+                """;
+
+                    using (MySqlCommand command =
+                        new MySqlCommand(updateCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameId);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Favorit konnte nicht entfernt werden.");
+                            return false;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Datenbankfehler. Bitte lade die Bibliothek erneut.");
+                return false;
+            }
+        }
+
     }
 }
