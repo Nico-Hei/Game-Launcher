@@ -30,43 +30,58 @@
         {
             flpGames = new FlowLayoutPanel();
             btnAddGame = new Button();
+            tbxSearch = new TextBox();
             SuspendLayout();
             // 
             // flpGames
             // 
-            flpGames.Location = new Point(0, 49);
+            flpGames.Location = new Point(0, 29);
+            flpGames.Margin = new Padding(2);
             flpGames.Name = "flpGames";
-            flpGames.Size = new Size(784, 451);
+            flpGames.Size = new Size(549, 469);
             flpGames.TabIndex = 0;
             // 
             // btnAddGame
             // 
             btnAddGame.Cursor = Cursors.Hand;
-            btnAddGame.Location = new Point(3, 3);
+            btnAddGame.Location = new Point(2, 2);
+            btnAddGame.Margin = new Padding(2);
             btnAddGame.Name = "btnAddGame";
-            btnAddGame.Size = new Size(150, 40);
+            btnAddGame.Size = new Size(105, 24);
             btnAddGame.TabIndex = 0;
             btnAddGame.Text = "+ Add Game";
             btnAddGame.UseVisualStyleBackColor = true;
             btnAddGame.Click += btnAddGame_Click;
             // 
+            // tbxSearch
+            // 
+            tbxSearch.Location = new Point(121, 4);
+            tbxSearch.MaxLength = 45;
+            tbxSearch.Name = "tbxSearch";
+            tbxSearch.PlaceholderText = "Search for Game";
+            tbxSearch.Size = new Size(428, 23);
+            tbxSearch.TabIndex = 1;
+            tbxSearch.TextChanged += tbxSearch_TextChanged;
+            // 
             // GamesOverview
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(btnAddGame);
             BackColor = Color.FromArgb(36, 36, 36);
+            Controls.Add(tbxSearch);
+            Controls.Add(btnAddGame);
             Controls.Add(flpGames);
-            Margin = new Padding(4, 5, 4, 5);
             Name = "GamesOverview";
-            Size = new Size(1120, 833);
+            Size = new Size(784, 500);
             Load += GamesOverview_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private FlowLayoutPanel flpGames;
         private Button btnAddGame;
+        private TextBox tbxSearch;
     }
 }

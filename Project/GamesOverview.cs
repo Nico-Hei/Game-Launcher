@@ -14,10 +14,10 @@ namespace Project
         DatabaseManager _database;
         int _userID;
 
-        // NEU
         private GameDetails _gameDetails = new GameDetails();
-
         private Game? _selectedGame;
+
+        bool _searching = false;
 
         internal GamesOverview(List<Game> gamesList,
                          DatabaseManager database,
@@ -87,33 +87,7 @@ namespace Project
         }
 
         // Favoriten und Spiele sortieren
-        public void RefreshGameOrder()
-        {
-            _gamesList.Sort((a, b) =>
-            {
-                if (a.Favourite == true &&
-                    b.Favourite == false)
-                {
-                    return -1;
-                }
-
-                if (a.Favourite == false &&
-                    b.Favourite == true)
-                {
-                    return 1;
-                }
-
-                return string.Compare(
-                    a.GameTitle, b.GameTitle, true);
-            });
-
-            flpGames.Controls.Clear();
-
-            foreach (Game game in _gamesList)
-            {
-                flpGames.Controls.Add(game);
-            }
-        }
+       
 
         // NEU: Remove Game
         private void BtnRemoveGame_Click(
@@ -253,20 +227,52 @@ namespace Project
                         string.Compare(
                             a.GameTitle, b.GameTitle, true));
 
-                    // Update game overview
-                    flpGames.Controls.Clear();
-
-                    foreach (Game game in _gamesList)
-                    {
-                        flpGames.Controls.Add(game);
-                    }
 
                     RefreshGameOrder();
 
-                    MessageBox.Show(
-                        "Game added successfully.");
+                    MessageBox.Show("Game added successfully.");
                 }
             }
         }
+
+
+        public void RefreshGameOrder()
+        {
+            _gamesList.Sort((a, b) =>
+            {
+                if (a.Favourite == true && b.Favourite == false)
+                {
+                    return -1;
+                }
+
+                if (a.Favourite == false && b.Favourite == true)
+                {
+                    return 1;
+                }
+
+                return string.Compare(a.GameTitle, b.GameTitle, true);
+            });
+
+            UpdateGamesOverview();
+        }
+
+        private void tbxSearch_TextChanged(object sender, EventArgs e)
+        {
+            UpdateGamesOverview();
+        }
+
+        private void UpdateGamesOverview()
+        {
+            flpGames.Controls.Clear();
+
+            foreach (Game game in _gamesList)
+            {
+                if (game.GameTitle.Contains(tbxSearch.Text, StringComparison.OrdinalIgnoreCase))
+                {
+                    flpGames.Controls.Add(game);
+                }
+            }
+        }
+
     }
 }
