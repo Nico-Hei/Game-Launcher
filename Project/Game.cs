@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.ComponentModel;
 
 namespace Project
 {
@@ -36,7 +30,15 @@ namespace Project
         public bool Favourite => _favourite;
         public int UserID => _userID;
 
-        public Game(string gameTitle, DateTime instDate, DateTime lastPlayed, string path, string categorie, string publisher, int usk, bool favourite, int userID)
+
+        public void SetFavourite(bool favourite)
+        {
+            _favourite = favourite;
+            showFavourite();
+        }
+        public Game(string gameTitle, DateTime instDate,
+    DateTime lastPlayed, string path, string categorie,
+    string publisher, int usk, bool favourite, int userID)
         {
             InitializeComponent();
 
@@ -49,28 +51,179 @@ namespace Project
             _usk = usk;
             _favourite = favourite;
             _userID = userID;
-
+            pbGameIcon.Click += lblGameTitle_Click;
+            pbGameIcon.Disposed += (s, e) => pbGameIcon.Image?.Dispose();
             this.BackColor = Color.Black;
+            lblGameTitle.BringToFront();
+            pbGameIcon.DoubleClick += Game_DoubleClick;
+            lblGameTitle.DoubleClick += Game_DoubleClick;
         }
 
-        private void Game_Load(object sender, EventArgs e)
+        private void Game_Load(object sender, EventArgs e) // Set up the game tile and load its icon
         {
-            lblGameTitle.Text = _gameTitle;
-        }
+            this.Padding = new Padding(3);
 
+            pbGameIcon.Dock = DockStyle.Fill;
+            pbGameIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+
+            lblGameTitle.Parent = pbGameIcon;
+            lblGameTitle.AutoSize = false;
+            lblGameTitle.Dock = DockStyle.Bottom;
+            lblGameTitle.Height = 28;
+            lblGameTitle.Text = _gameTitle;
+            lblGameTitle.BackColor = Color.FromArgb(20, 28, 42);
+            lblGameTitle.ForeColor = Color.White;
+            lblGameTitle.BorderStyle = BorderStyle.None;
+            lblGameTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblGameTitle.BringToFront();
+            lblFavourite.Parent = pbGameIcon;
+            lblFavourite.Location = new Point(
+                pbGameIcon.Width - lblFavourite.Width - 5, 5);
+            lblFavourite.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblFavourite.BringToFront();
+            if (System.IO.File.Exists(_path))
+            {
+                using var icon = Icon.ExtractIcon(_path, 0, 256)
+                    ?? Icon.ExtractAssociatedIcon(_path);
+
+                if (icon != null)
+                {
+                    using var bitmap = icon.ToBitmap();
+
+                    float scale = Math.Max(
+                        (float)pbGameIcon.Width / bitmap.Width,
+                        (float)pbGameIcon.Height / bitmap.Height);
+
+                    int w = (int)(pbGameIcon.Width / scale);
+                    int h = (int)(pbGameIcon.Height / scale);
+
+                    Rectangle crop = new Rectangle(
+                        (bitmap.Width - w) / 2,
+                        (bitmap.Height - h) / 2,
+                        w, h);
+
+                    pbGameIcon.Image?.Dispose();
+                    pbGameIcon.Image = bitmap.Clone(crop, bitmap.PixelFormat);
+                }
+            }
+            showFavourite();
+        }
         private async void lblGameTitle_Click(object sender, EventArgs e)
         {
-            frmLauncher form = (frmLauncher)this.FindForm();
+            frmLauncher? form = this.FindForm() as frmLauncher;
 
+            if (form == null)
+            {
+                return;
+            }
+
+            // Deselect the game if it is already selected
+            if (form.selectedGameId == _id)
+            {
+                form.selectedGameId = -1;
+                this.BackColor = Color.Black;
+                return;
+            }
+
+            // Select the game
             form.selectedGameId = _id;
+
+            form.ShowGameDetails();
+
             this.BackColor = Color.Red;
 
             while (form.selectedGameId == _id)
             {
                 await Task.Delay(50);
+
+                if (IsDisposed || form.IsDisposed)
+                {
+                    return;
+                }
             }
 
             this.BackColor = Color.Black;
+        }
+
+
+        public void startGame() // Start the game using its executable file
+        {
+            if (System.IO.File.Exists(_path))
+            {
+                try
+                {
+                    System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo
+                        {
+                            FileName = _path,
+                            WorkingDirectory = System.IO.Path.GetDirectoryName(_path),
+                            UseShellExecute = true
+                        });
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show(e.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Game not found.");
+            }
+        }
+
+       
+
+        private void Game_DoubleClick(object sender, EventArgs e)
+        {
+            startGame();
+        }
+        private void showFavourite() // Update the favourite star icon
+        {
+            if (_favourite)
+            {
+                lblFavourite.Text = "★";
+            }
+            else
+            {
+                lblFavourite.Text = "☆";
+            }
+        }
+
+        // Add or remove a game from favourites
+        private void lblFavourite_Click(object sender, EventArgs e)
+        {
+            frmLauncher? form = this.FindForm() as frmLauncher;
+
+            if (form == null)
+            {
+                return;
+            }
+
+            if (_favourite)
+            {
+                if (!form.database.removeFavourite(_id, _userID))
+                {
+                    return;
+                }
+
+                SetFavourite(false);
+            }
+            else
+            {
+                if (!form.database.addFavourite(_id, _userID))
+                {
+                    return;
+                }
+
+                SetFavourite(true);
+            }
+
+            GamesOverview overview = this.Parent.Parent as GamesOverview;
+
+            if (overview != null)
+            {
+                overview.sortGames();
+            }
         }
     }
 }

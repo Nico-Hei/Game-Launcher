@@ -10,7 +10,7 @@ namespace Project
 
         public int selectedGameId = -1;
 
-        DatabaseManager database;
+       internal DatabaseManager database;
 
         public frmLauncher()
         {
@@ -30,7 +30,10 @@ namespace Project
                 database.loadGames(_userID, gamesList);
 
                 GamesOverview _gamesOverview = new GamesOverview(gamesList, database, _userID);
+                _gamesOverview.Dock = DockStyle.Fill;
+
                 this.Controls.Add(_gamesOverview);
+                InitializeGameDetails(_gamesOverview);
 
             } catch
             {

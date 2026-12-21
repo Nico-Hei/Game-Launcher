@@ -51,7 +51,7 @@ namespace Project
             }
         }
 
-        void createTable()
+        void createTable() // Create the games table if it does not exist
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
@@ -69,14 +69,18 @@ namespace Project
             }
         }
 
-        public void loadGames(int _userID, List<Game> _gamesList)
+        public void loadGames(int _userID, List<Game> _gamesList) 	// Load all games belonging to the current user
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
                 try
                 {
                     connection.Open();
-                    string _selectCommand = "SELECT * FROM Games WHERE user = @user ORDER BY title ASC";
+                    string _selectCommand = """
+                    SELECT * FROM Games
+                    WHERE user = @user
+                    ORDER BY favourite DESC, title ASC;
+                    """;
 
                     using (MySqlCommand selectCommand = new MySqlCommand(_selectCommand, connection))
                     {
@@ -97,9 +101,11 @@ namespace Project
                                     reader.GetBoolean("favourite"),
                                     reader.GetInt32("user")
                                  );
+                                newGame.Id = reader.GetInt32("id");
                                 _gamesList.Add(newGame);
                             }
                         }
+
                     }
 
                     connection.Close();
@@ -110,7 +116,7 @@ namespace Project
                 }
             }
         }
-        public bool addGame(Game game)
+        public bool addGame(Game game) // Add a new game and prevent duplicate entries
         {
             using (MySqlConnection connection = new MySqlConnection(_dbLogin))
             {
@@ -165,5 +171,121 @@ namespace Project
                 }
             }
         }
+        public bool addFavourite(int gameID, int userID) // Update the favourite status in the database
+        {
+            using (MySqlConnection connection = new MySqlConnection(_dbLogin))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string updateCommand = """
+                UPDATE Games
+                SET favourite = TRUE
+                WHERE id = @id AND user = @user;
+                """;
+
+                    using (MySqlCommand command = new MySqlCommand(updateCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameID);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        return command.ExecuteNonQuery() == 1;
+                    }
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show(e.Message);
+                    return false;
+                }
+            }
+        }
+    
+        
+        public bool removeGame(int gameId, int userID)
+        {
+            try
+            {
+                using (MySqlConnection connection =
+                    new MySqlConnection(_dbLogin))
+                {
+                    connection.Open();
+
+                    string deleteCommand = """
+                DELETE FROM Games
+                WHERE id = @id AND `user` = @user;
+                """;
+
+                    using (MySqlCommand command =
+                        new MySqlCommand(deleteCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameId);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Spiel nicht gefunden.");
+                            return false;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Datenbankfehler. Bitte lade die Bibliothek erneut.");
+
+                return false;
+            }
+        }
+        public bool removeFavourite(int gameId, int userID)
+        {
+            try
+            {
+                using (MySqlConnection connection =
+                    new MySqlConnection(_dbLogin))
+                {
+                    connection.Open();
+
+                    string updateCommand = """
+                UPDATE Games
+                SET favourite = 0
+                WHERE id = @id AND `user` = @user
+                AND favourite = 1;
+                """;
+
+                    using (MySqlCommand command =
+                        new MySqlCommand(updateCommand, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", gameId);
+                        command.Parameters.AddWithValue("@user", userID);
+
+                        int result = command.ExecuteNonQuery();
+
+                        if (result == 1)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Favorit konnte nicht entfernt werden.");
+                            return false;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Datenbankfehler. Bitte lade die Bibliothek erneut.");
+                return false;
+            }
+        }
+
     }
 }

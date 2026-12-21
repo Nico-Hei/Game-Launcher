@@ -1,4 +1,5 @@
-﻿namespace Project
+﻿
+namespace Project
 {
     partial class GamesOverview
     {
@@ -30,6 +31,7 @@
         {
             flpGames = new FlowLayoutPanel();
             btnAddGame = new Button();
+            btnStartGame = new Button();
             tbxSearch = new TextBox();
             SuspendLayout();
             // 
@@ -53,14 +55,25 @@
             btnAddGame.UseVisualStyleBackColor = true;
             btnAddGame.Click += btnAddGame_Click;
             // 
+            // btnStartGame
+            // 
+            btnStartGame.Location = new Point(112, 3);
+            btnStartGame.Name = "btnStartGame";
+            btnStartGame.Size = new Size(75, 23);
+            btnStartGame.TabIndex = 1;
+            btnStartGame.Text = "Start Game";
+            btnStartGame.UseVisualStyleBackColor = true;
+            btnStartGame.Click += btnStartGame_Click;
+            // 
             // tbxSearch
             // 
-            tbxSearch.Location = new Point(121, 4);
+            tbxSearch.Location = new Point(195, 3);
             tbxSearch.MaxLength = 45;
             tbxSearch.Name = "tbxSearch";
             tbxSearch.PlaceholderText = "Search for Game";
-            tbxSearch.Size = new Size(428, 23);
-            tbxSearch.TabIndex = 1;
+            tbxSearch.Size = new Size(585, 23);
+            tbxSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tbxSearch.TabIndex = 2;
             tbxSearch.TextChanged += tbxSearch_TextChanged;
             // 
             // GamesOverview
@@ -69,6 +82,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(36, 36, 36);
             Controls.Add(tbxSearch);
+            Controls.Add(btnStartGame);
             Controls.Add(btnAddGame);
             Controls.Add(flpGames);
             Name = "GamesOverview";
@@ -82,6 +96,7 @@
 
         private FlowLayoutPanel flpGames;
         private Button btnAddGame;
+        private Button btnStartGame;
         private TextBox tbxSearch;
     }
 }

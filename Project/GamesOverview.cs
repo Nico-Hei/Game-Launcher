@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -29,12 +30,28 @@ namespace Project
 
         private void GamesOverview_Load(object sender, EventArgs e)
         {
-            foreach (Game game in _gamesList)
-            {
-                flpGames.Controls.Add(game);
-            }
+            flpGames.AutoScroll = true;
+            flpGames.WrapContents = true;
+            flpGames.FlowDirection = FlowDirection.LeftToRight;
+
+            // Adjust the game overview to the available space
+            flpGames.Location = new Point(4, 30);
+
+            flpGames.Size = new Size(
+                this.ClientSize.Width - 8,
+                this.ClientSize.Height - 34
+            );
+
+            flpGames.Anchor = AnchorStyles.Top | AnchorStyles.Bottom
+                            | AnchorStyles.Left | AnchorStyles.Right;
+
+            RefreshGameOrder();
         }
 
+        public void sortGames()
+        {
+            RefreshGameOrder();
+        }
 
         private void btnAddGame_Click(object sender, EventArgs e)
         {
@@ -85,16 +102,57 @@ namespace Project
                 {
                     _gamesList.Add(newGame);
 
-                    // Sort games alphabetically
-                    _gamesList.Sort((a, b) =>
-                        string.Compare(a.GameTitle, b.GameTitle, true));
-
-                    // Update game overview
-                    UpdateGamesOverview();
+                    sortGames();
 
                     MessageBox.Show("Game added successfully.");
                 }
+                else
+                {
+                    MessageBox.Show("Game already exists or could not be added.");
+                }
             }
+        }
+
+        private void btnStartGame_Click(object sender, EventArgs e)
+        {
+            frmLauncher form = (frmLauncher)this.FindForm();
+
+            // Find and start the selected game
+            foreach (Game game in _gamesList)
+            {
+                if (game.Id == form.selectedGameId)
+                {
+                    game.startGame();
+                    return;
+                }
+            }
+
+            MessageBox.Show("Please select a game first.");
+        }
+
+        public void RemoveGameControl(Game game)
+        {
+            flpGames.Controls.Remove(game);
+        }
+
+        public void RefreshGameOrder()
+        {
+            _gamesList.Sort((a, b) =>
+            {
+                if (a.Favourite == true && b.Favourite == false)
+                {
+                    return -1;
+                }
+
+                if (a.Favourite == false && b.Favourite == true)
+                {
+                    return 1;
+                }
+
+                return string.Compare(a.GameTitle, b.GameTitle, true);
+            });
+
+            UpdateGamesOverview();
         }
 
         private void tbxSearch_TextChanged(object sender, EventArgs e)
